@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "weather": {
+      "command": "java",
+      "args": ["-jar", "/Users/msk-hq-nb-1839/IdeaProjects/MCPWeather/build/libs/MCPWeather-1.0.0.jar"]
+    }
+  }
+}
