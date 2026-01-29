@@ -28,6 +28,17 @@ tasks.jar {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
+// Создаём отдельный JAR для AI агента
+tasks.register<Jar>("agentJar") {
+    archiveClassifier.set("agent")
+    manifest {
+        attributes["Main-Class"] = "AIAgentKt"
+    }
+    from(sourceSets.main.get().output)
+    from(configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) })
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
 kotlin {
     jvmToolchain(22)
 }
